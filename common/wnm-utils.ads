@@ -27,4 +27,12 @@ package WNM.Utils is
    --  Copy sting From in To. If the length doesn't match, either trucate From
    --  or fill the remaining characters of To with Fill.
 
+   function Starts_With (Full, Prefix : String) return Boolean is
+     (Full'Length >= Prefix'Length
+      and then Full (Full'First .. Full'First + Prefix'Length - 1) = Prefix);
+
+   function Ends_With (Full, Suffix : String) return Boolean is
+     (Full'Length >= Suffix'Length
+      and then Full (Full'Last - Suffix'Length + 1 .. Full'Last) = Suffix);
+
 end WNM.Utils;
