@@ -19,7 +19,8 @@
 --                                                                           --
 -------------------------------------------------------------------------------
 
-with WNM.GUI.Bitmap_Fonts; use WNM.GUI.Bitmap_Fonts;
+with WNM.Utils;
+with WNM.GUI.Menu.Drawing;
 
 package body WNM.GUI.Menu.Yes_No_Dialog is
 
@@ -40,13 +41,8 @@ package body WNM.GUI.Menu.Yes_No_Dialog is
    ---------------
 
    procedure Set_Title (Title : String) is
-      T : String renames Dialog_Title;
    begin
-      if Title'Length <= Title_Max_Len then
-         T (T'First .. T'First + Title'Length - 1) := Title;
-
-         T (T'First + Title'Length .. T'Last) := (others => ' ');
-      end if;
+      WNM.Utils.Copy_Str (Title, Dialog_Title);
    end Set_Title;
 
    ----------
@@ -56,23 +52,17 @@ package body WNM.GUI.Menu.Yes_No_Dialog is
    overriding
    procedure Draw (This : in out Yes_No_Dialog_Window)
    is
-      X : Natural := 1;
    begin
-      Print (X_Offset => X,
-             Y_Offset => 8,
-             Str      => Dialog_Title);
-
-      X := 1;
-      Print (X_Offset => X,
-             Y_Offset => 17,
-             Str      => "-> " & (if This.Yes then "Yes" else "No"));
+      Drawing.Draw_Menu_Box (Dialog_Title, 0, 0);
+      Drawing.Draw_Value ("-> " & (if This.Yes then "Yes" else "No"));
    end Draw;
 
    --------------
    -- On_Event --
    --------------
 
-   overriding procedure On_Event
+   overriding
+   procedure On_Event
      (This  : in out Yes_No_Dialog_Window;
       Event : Menu_Event)
    is

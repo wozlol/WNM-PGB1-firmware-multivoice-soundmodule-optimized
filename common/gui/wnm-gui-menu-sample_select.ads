@@ -25,12 +25,12 @@ package WNM.GUI.Menu.Sample_Select is
 
    procedure Push_Window;
 
-   function Selected return Sample_Index;
+   function Selected return Valid_Sample_Index;
 
 private
 
    type Sample_Select_Window is new Menu_Window with record
-      Index  : WNM.Sample_Library.Sample_Index;
+      Index  : WNM.Sample_Library.Valid_Sample_Index;
    end record;
 
    overriding
