@@ -19,19 +19,14 @@
 --                                                                           --
 -------------------------------------------------------------------------------
 
-with HAL;
+with WNM.File_System.LEB128_File_Out;
 
 private package WNM.Project.Storage.File_Out is
 
+   subtype Parent is File_System.LEB128_File_Out.Instance;
    type Instance
-   is tagged limited
+   is new Parent with
    private;
-
-   function Open (Filename : String) return Instance;
-
-   procedure Close (This : in out Instance);
-
-   function Status (This : Instance) return Storage_Error;
 
    procedure Start_Global (This : in out Instance);
 
@@ -46,13 +41,6 @@ private package WNM.Project.Storage.File_Out is
    procedure End_Section (This : in out Instance);
    procedure End_File (This : in out Instance);
 
-   generic
-      type T is (<>);
-   procedure Push_Gen (This : in out Instance; A : T);
-
-   procedure Push (This : in out Instance; A : HAL.UInt32);
-   procedure Push (This : in out Instance; A : Character);
-   procedure Push (This : in out Instance; A : String);
    procedure Push (This : in out Instance; A : Beat_Per_Minute);
    procedure Push (This : in out Instance; A : Step_Settings);
    procedure Push (This : in out Instance; A : Track_Settings);
@@ -61,10 +49,7 @@ private package WNM.Project.Storage.File_Out is
 private
 
    type Instance
-   is tagged limited
-           record
-              Error : Storage_Error := Ok;
-           end record;
+   is new Parent with null record;
 
    procedure Push (This : in out Instance; A : Token_Kind);
 
