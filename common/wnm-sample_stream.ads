@@ -34,15 +34,6 @@ package WNM.Sample_Stream is
    function To_Track (ST : Stream_Track) return Tracks
      with Pre => ST /= Always_On;
 
-   type Sampler_Event_Rec is record
-      On       : Boolean;
-      Track    : Stream_Track;
-      Sample   : Sample_Library.Valid_Sample_Index;
-      Key      : MIDI.MIDI_Key;
-      Velocity : MIDI.MIDI_Data;
-   end record
-     with Pack, Size => 26;
-
    procedure Start (Track       : Stream_Track;
                     Sample      : Sample_Library.Sample_Index;
                     Start_Point : Sample_Library.Sample_Point_Index;
