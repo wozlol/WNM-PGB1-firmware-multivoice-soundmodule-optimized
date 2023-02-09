@@ -87,7 +87,8 @@ package body WNM.GUI.Menu.Yes_No_Dialog is
    -- On_Pushed --
    ---------------
 
-   overriding procedure On_Pushed
+   overriding
+   procedure On_Pushed
      (This  : in out Yes_No_Dialog_Window)
    is
    begin

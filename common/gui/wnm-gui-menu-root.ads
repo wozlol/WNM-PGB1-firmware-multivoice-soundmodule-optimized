@@ -35,7 +35,8 @@ private
                        Load,
                        Save,
                        Settings,
-                       Shutdown);
+                       Shutdown,
+                       System_Info);
 
    function Menu_Items_Count is new Enum_Count (Menu_Items);
 
