@@ -62,7 +62,7 @@ package body WNM.Synth.Speech_Voice is
       LPC_Out : LPC_Synth.Out_Array (Buffer'Range)
         with Address => Buffer'Address;
 
-      Stretch : LPC_Synth.Time_Stretch_Factor :=
+      Stretch : constant LPC_Synth.Time_Stretch_Factor :=
         Speech.MIDI_To_Stretch (MIDI.MIDI_Data (This.Params (P_Time) / 258));
 
    begin
