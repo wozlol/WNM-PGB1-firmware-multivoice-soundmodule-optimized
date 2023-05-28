@@ -28,8 +28,6 @@ package WNM.Project.Chord_Sequencer is
 
    procedure Start;
    procedure Stop;
-   procedure Signal_End_Of_Pattern;
-   procedure Signal_Mid_Pattern;
 
    function Current_Tonic return MIDI.MIDI_Key;
    function Current_Chord_Name return Chord_Name;
