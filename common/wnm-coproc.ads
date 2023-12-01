@@ -23,12 +23,15 @@ with MIDI;
 
 with WNM_Configuration;
 with WNM_HAL;
+with WNM.Synth.Mixer;
 
 private with Ada.Unchecked_Conversion;
 
+with WNM.Synth;
+
 package WNM.Coproc is
 
-   type Message_Kind is (MIDI_Event)
+   type Message_Kind is (MIDI_Event, Buffer_Available)
      with Size => 4;
 
    subtype MIDI_Event_Rec is MIDI.Message;
@@ -37,22 +40,29 @@ package WNM.Coproc is
       case Kind is
          when MIDI_Event =>
             MIDI_Evt : MIDI_Event_Rec;
+
+         when Buffer_Available =>
+            Buffer_Id : WNM.Synth.Mixer.Mixer_Buffer_Index;
       end case;
    end record
      with Size => WNM_Configuration.Coproc_Data_Size;
 
    for Message use record
-      Kind        at 0 range 0 .. 3;
-      MIDI_Evt    at 0 range 6 .. 31;
+      Kind        at 0 range 0 .. 7;
+      MIDI_Evt    at 0 range 8 .. 31;
+      Buffer_Id   at 0 range 8 .. 16;
    end record;
 
-   procedure Push (Msg : Message);
+   procedure Push_To_Synth (Msg : Message);
    --  Send a message to the synth coprocessor. Fails silently if the message
    --  cannot be pushed (e.g. queue is full).
 
-   procedure Pop (Msg : out Message; Success : out Boolean);
+   procedure Pop_For_Synth (Msg : out Message; Success : out Boolean);
    --  Tentatively get a message for the synth coprocessor. Success is False
    --  if no message is available.
+
+   procedure Push_To_Main (Msg : Message);
+   procedure Pop_For_Main (Msg : out Message; Success : out Boolean);
 
 private
 
