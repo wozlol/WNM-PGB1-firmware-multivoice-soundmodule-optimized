@@ -21,6 +21,7 @@
 
 with WNM.Tasks;
 with RP.Multicore.FIFO;
+with RP.Multicore.Spinlocks;
 
 package body WNM_HAL.Synth_Core is
 
@@ -62,6 +63,11 @@ package body WNM_HAL.Synth_Core is
    begin
       --  Make sure we don't have data left in the FIFO after reset
       RP.Multicore.FIFO.Drain;
+
+      --  Make sure we don't have spinlocks locked after reset
+      for Id in RP.Multicore.Spinlocks.Lock_Id loop
+         RP.Multicore.Spinlocks.Release (Id);
+      end loop;
 
       WNM.Tasks.Synth_Core;
    end Main;
