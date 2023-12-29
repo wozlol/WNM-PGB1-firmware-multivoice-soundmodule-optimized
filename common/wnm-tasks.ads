@@ -34,6 +34,8 @@ package WNM.Tasks is
    procedure Synth_Next_Buffer (Buffer             : out System.Address;
                                 Stereo_Point_Count : out HAL.UInt32);
 
+   procedure Synth_Coproc_Receive;
+
    procedure Synth_Core
      with No_Return;
 
