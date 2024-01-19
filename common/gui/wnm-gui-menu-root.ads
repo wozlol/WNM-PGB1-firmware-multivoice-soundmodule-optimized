@@ -26,6 +26,7 @@ package WNM.GUI.Menu.Root is
 private
 
    type Menu_Items is (Projects,
+                       Inputs,
                        --  Edit_Sample,
                        --  Create_Sample,
                        --  Change_Sample,
