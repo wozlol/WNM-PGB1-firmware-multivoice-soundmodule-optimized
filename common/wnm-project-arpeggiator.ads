@@ -23,6 +23,8 @@ package WNM.Project.Arpeggiator is
 
    function Next_Note (T : Tracks) return MIDI.MIDI_Key;
 
+   procedure Signal_Start_Of_Pattern (T : Tracks);
+
 private
 
    type Arpeggiator_Rec is record
