@@ -21,8 +21,9 @@
 
 package WNM.Project.Song_Part_Sequencer is
 
-   procedure Start;
-
    function Playing return Parts;
+
+   function Muted (T : Tracks) return Boolean;
+   --  Is this track muted in the playing part?
 
 end WNM.Project.Song_Part_Sequencer;
