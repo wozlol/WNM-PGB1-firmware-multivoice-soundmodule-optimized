@@ -19,18 +19,27 @@
 --                                                                           --
 -------------------------------------------------------------------------------
 
+with WNM.Utils;
+
 with WNM.GUI.Menu.Drawing; use WNM.GUI.Menu.Drawing;
+with WNM.GUI.Bitmap_Fonts; use WNM.GUI.Bitmap_Fonts;
+
+--------------------------------
+-- WNM.GUI.Menu.Sample_Select --
+--------------------------------
 
 package body WNM.GUI.Menu.Sample_Select is
 
    Sample_Select : aliased Sample_Select_Window;
+   Dialog_Title : String (1 .. Title_Max_Len) := (others => ' ');
 
    -----------------
    -- Push_Window --
    -----------------
 
-   procedure Push_Window is
+   procedure Push_Window (Title : String) is
    begin
+      WNM.Utils.Copy_Str (Title, Dialog_Title);
       Push (Sample_Select'Access);
    end Push_Window;
 
@@ -49,7 +58,12 @@ package body WNM.GUI.Menu.Sample_Select is
    procedure Draw
      (This : in out Sample_Select_Window)
    is
+      X : Integer := 5;
    begin
+      Print (X_Offset    => X,
+             Y_Offset    => Drawing.Box_Top - 5,
+             Str         => Dialog_Title);
+
       Draw_Sample_Select (This.Index);
    end Draw;
 
@@ -60,50 +74,24 @@ package body WNM.GUI.Menu.Sample_Select is
    overriding
    procedure On_Event
      (This  : in out Sample_Select_Window;
-      Event : Menu_Event)
+      Event :        Menu_Event)
    is
    begin
       case Event.Kind is
-         when Left_Press =>
+         when A_Press =>
             Menu.Pop (Exit_Value => Success);
-         when Right_Press =>
+         when B_Press =>
             Menu.Pop (Exit_Value => Failure);
-         when Encoder_Right =>
-            if Event.Value > 0 then
-               if This.Index /= Valid_Sample_Index'Last then
-                  This.Index := This.Index + 1;
-               end if;
-            elsif Event.Value < 0 then
-               if This.Index /= Valid_Sample_Index'First then
-                  This.Index := This.Index - 1;
-               end if;
+         when Up_Press =>
+            if This.Index /= Valid_Sample_Index'Last then
+               This.Index := This.Index + 1;
             end if;
-         when Encoder_Left =>
-            null;
+         when Down_Press =>
+            if This.Index /= Valid_Sample_Index'First then
+               This.Index := This.Index - 1;
+            end if;
+         when others => null;
       end case;
    end On_Event;
-
-   ---------------
-   -- On_Pushed --
-   ---------------
-
-   overriding procedure On_Pushed
-     (This  : in out Sample_Select_Window)
-   is
-   begin
-      This.Index := Valid_Sample_Index'First;
-   end On_Pushed;
-
-   --------------
-   -- On_Focus --
-   --------------
-
-   overriding procedure On_Focus
-     (This       : in out Sample_Select_Window;
-      Exit_Value : Window_Exit_Value)
-   is
-   begin
-      null;
-   end On_Focus;
 
 end WNM.GUI.Menu.Sample_Select;
