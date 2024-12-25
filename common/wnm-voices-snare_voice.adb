@@ -20,9 +20,11 @@
 -------------------------------------------------------------------------------
 
 with Tresses.Drums.Clap;
---  with Tresses.Drums.Snare;
-with Tresses.Drums.Analog_Snare;
 with Tresses.Macro;
+with Tresses.Drums.Snare;
+with Tresses.Drums.Sine_Snare;
+with Tresses.Drums.Saw_Snare;
+with Tresses.Drums.Triangle_Snare;
 
 package body WNM.Voices.Snare_Voice is
 
@@ -63,34 +65,64 @@ package body WNM.Voices.Snare_Voice is
    is
    begin
       case This.Engine is
-         --  when Snare =>
-         --     Tresses.Drums.Snare.Render_Snare (Buffer,
-         --                                       Params => This.Params,
-         --                                       Pulse0 => This.Pulse0,
-         --                                       Pulse1 => This.Pulse1,
-         --                                       Pulse2 => This.Pulse2,
-         --                                       Pulse3 => This.Pulse3,
-         --                                       Filter0 => This.Filter0,
-         --                                       Filter1 => This.Filter1,
-         --                                       Filter2 => This.Filter2,
-         --                                       Rng =>  This.Rng,
-         --                                       Pitch => This.Pitch,
-         --                                       Do_Init => This.Do_Init,
-         --                                       Do_Strike => This.Do_Strike);
-         when Analog_Snare =>
-            Tresses.Drums.Analog_Snare.Render_Analog_Snare
+         when Sine_Snare =>
+            Drums.Sine_Snare.Render_Snare
               (Buffer,
-               This.Params,
-               This.Phase,
-               This.Phase_Increment,
-               This.Target_Phase_Increment,
-               This.Filter0,
-               This.Env0,
-               This.Env1,
-               This.Rng,
-               This.Pitch,
-               This.Do_Init,
-               This.Do_Strike);
+               Params => This.Params,
+               Phase => This.Phase,
+               Phase_Increment => This.Phase_Increment,
+               Target_Phase_Increment => This.Target_Phase_Increment,
+               Tone_Env => This.Env0,
+               Noise_Env => This.Env1,
+               Rng => This.Rng,
+               Pitch => This.Pitch,
+               Do_Init => This.Do_Init,
+               Do_Strike => This.Do_Strike);
+
+         when Saw_Snare =>
+            Drums.Saw_Snare.Render_Snare
+              (Buffer,
+               Params => This.Params,
+               Phase => This.Phase,
+               Phase_Increment => This.Phase_Increment,
+               Target_Phase_Increment => This.Target_Phase_Increment,
+               Tone_Env => This.Env0,
+               Noise_Env => This.Env1,
+               Rng => This.Rng,
+               Pitch => This.Pitch,
+               Do_Init => This.Do_Init,
+               Do_Strike => This.Do_Strike);
+
+         when Triangle_Snare =>
+            Drums.Triangle_Snare.Render_Snare
+              (Buffer,
+               Params => This.Params,
+               Phase => This.Phase,
+               Phase_Increment => This.Phase_Increment,
+               Target_Phase_Increment => This.Target_Phase_Increment,
+               Tone_Env => This.Env0,
+               Noise_Env => This.Env1,
+               Rng => This.Rng,
+               Pitch => This.Pitch,
+               Do_Init => This.Do_Init,
+               Do_Strike => This.Do_Strike);
+
+         when Virt_Analog =>
+            Tresses.Drums.Snare.Render_Snare
+              (Buffer,
+               Params => This.Params,
+               Pulse0 => This.Pulse0,
+               Pulse1 => This.Pulse1,
+               Pulse2 => This.Pulse2,
+               Pulse3 => This.Pulse3,
+               Filter0 => This.Filter0,
+               Filter1 => This.Filter1,
+               Filter2 => This.Filter2,
+               Rng => This.Rng,
+               Pitch =>  This.Pitch,
+               Do_Init => This.Do_Init,
+               Do_Strike => This.Do_Strike);
+
          when Clap =>
             Tresses.Drums.Clap.Render_Clap (Buffer,
                                             Params => This.Params,
@@ -110,8 +142,10 @@ package body WNM.Voices.Snare_Voice is
 
    function Tresse_Engine (E : Snare_Engine) return Tresses.Engines
    is (case E is
-          when Analog_Snare => Tresses.Drum_Analog_Snare,
-          --  when Snare => Tresses.Drum_Snare,
+          when Sine_Snare => Tresses.Drum_Sine_Snare,
+          when Saw_Snare => Tresses.Drum_Saw_Snare,
+          when Triangle_Snare => Tresses.Drum_Triangle_Snare,
+          when Virt_Analog => Tresses.Drum_Snare,
           when Clap  => Tresses.Drum_Clap);
 
    ---------
