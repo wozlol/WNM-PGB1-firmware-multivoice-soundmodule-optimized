@@ -22,6 +22,7 @@
 with WNM.Persistent;
 with WNM_HAL;
 with WNM.Project.Library;
+with WNM.GUI.DFU_Mode_Display;
 
 package body WNM.Power_Control is
 
@@ -54,6 +55,9 @@ package body WNM.Power_Control is
    procedure Enter_DFU_Mode is
    begin
       Save_Before_Shutdown;
+
+      WNM.GUI.DFU_Mode_Display.Setup;
+
       WNM_HAL.Enter_DFU_Mode;
    end Enter_DFU_Mode;
 
