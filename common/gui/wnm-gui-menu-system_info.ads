@@ -36,12 +36,12 @@ private
                       DAC_Missed_Deadlines,
                       Input_Missed_Deadlines,
                       System_Config,
-                      Prj_Last_Load_Size,
-                      Prj_Last_Save_Size,
+                      Prj_Last_Size,
                       Raise_Exception,
                       Touch,
                       HP_Detect,
-                      Battery);
+                      Battery,
+                      Self_Test_Mode);
 
    package Next_Info_Kind is new Enum_Next (Info_Kind, Wrap => True);
    use Next_Info_Kind;
