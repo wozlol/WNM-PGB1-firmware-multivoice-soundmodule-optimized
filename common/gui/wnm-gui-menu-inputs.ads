@@ -26,8 +26,7 @@ package WNM.GUI.Menu.Inputs is
 private
 
    type Top_Settings is (Audio_In,
-                         Audio_In_FX,
-                         MIDI_In);
+                         Audio_In_FX);
 
    function Top_Settings_Count is new Enum_Count (Top_Settings);
 
@@ -36,9 +35,7 @@ private
       Internal_Mic_Mute,
       Headset_Mic_Mute,
       Input_Volume,
-      Input_FX,
-      MIDI_In_Mode,
-      MIDI_In_Clock);
+      Input_FX);
 
    function Sub_Settings_Count is new Enum_Count (Sub_Settings);
 
