@@ -24,8 +24,6 @@ with WNM.Time;
 
 package WNM.Short_Term_Sequencer is
 
-   type Event_Kind is (Sampler_Event, MIDI_Event, Speech_Event, Synth_Event);
-
    type Event_Data is record
       Target   : MIDI_Target := External;
       Chan     : MIDI.MIDI_Channel;
@@ -43,9 +41,16 @@ package WNM.Short_Term_Sequencer is
 
    procedure Update (Now : Time.Time_Microseconds);
 
+   procedure Halt;
+   --  Halt the short term sequencer and make sure the shared buffer data is
+   --  not used.
+
+   procedure Restart;
+   --  Restart the short term sequencer and reclain shared bufffer data
+
 private
 
-   Max_Number_Of_Tracks  : constant := 16;
+   Max_Number_Of_Tracks  : constant := 10;
    Max_Number_Of_Repeats : constant := 8;
    Max_Number_Of_Notes   : constant := 4;
 
@@ -59,7 +64,7 @@ private
    type Event is record
       D : Event_Data;
       Expiration : Time.Time_Microseconds;
-      Next : Event_Access := null;
+      Next : Event_Access;
    end record;
 
 end WNM.Short_Term_Sequencer;
