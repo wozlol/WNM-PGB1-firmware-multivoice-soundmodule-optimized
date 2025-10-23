@@ -23,6 +23,7 @@ with Tresses;            use Tresses;
 with Tresses.Interfaces; use Tresses.Interfaces;
 
 private with Tresses.Envelopes.AR;
+private with Tresses.Random;
 
 package WNM.Voices.Kick_Voice is
 
@@ -30,7 +31,10 @@ package WNM.Voices.Kick_Voice is
    is new Four_Params_Voice
    with private;
 
-   type Kick_Engine is (Sine_Kick, Triangle_Kick, Chip_Kick);
+   type Kick_Engine is (Sine_Kick, Triangle_Kick, Chip_Kick,
+                        Sine_Click_Kick,
+                        User_Wave_Kick,
+                        User_Wave_Click_Kick);
 
    function Engine (This : Instance) return Kick_Engine;
    procedure Set_Engine (This : in out Instance; E : Kick_Engine);
@@ -61,6 +65,7 @@ private
 
       Phase, Phase_Increment, Target_Phase_Increment : U32 := 0;
       Env0, Env1  : Tresses.Envelopes.AR.Instance;
+      Rng : Tresses.Random.Instance;
       Do_Init : Boolean := True;
    end record;
 
