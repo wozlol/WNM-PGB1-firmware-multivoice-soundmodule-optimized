@@ -26,6 +26,7 @@ package WNM.GUI.Menu.Root is
 private
 
    type Menu_Items is (Projects,
+                       Tracks_Mixer,
                        User_Waveform,
                        Inputs,
                        MIDI_Settings,
