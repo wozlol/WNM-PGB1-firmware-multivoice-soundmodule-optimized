@@ -28,6 +28,7 @@ private
    type Menu_Items is (Projects,
                        Tracks_Mixer,
                        User_Waveform,
+                       Live_FX,
                        Inputs,
                        MIDI_Settings,
                        DFU_Mode,
