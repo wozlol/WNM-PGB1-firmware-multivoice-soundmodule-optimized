@@ -35,6 +35,17 @@ package WNM.Project.Step_Sequencer is
    procedure MIDI_Clock_Tick (Step : MIDI.Time.Step_Count);
 
    function Keyboard_Octave return Octave_Offset;
+   procedure Set_Keyboard_Octave (O : Octave_Offset);
+
+   function Keyboard_Key (Button : Keyboard_Button;
+                          T      : Tracks) return MIDI.MIDI_Key;
+   --  The note this pad plays on the chromatic keyboard layout, with both
+   --  the current keyboard octave and the track's own octave offset
+   --  already applied, exactly as playing a pad in Track mode does. B1,
+   --  B4 and B8 are that layout's octave controls and have no note of
+   --  their own, so they answer C4. Exposed so Looper mode plays the same
+   --  layout from its own keypad handling instead of repeating the
+   --  mapping.
 
 private
 
