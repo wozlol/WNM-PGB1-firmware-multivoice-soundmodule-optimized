@@ -11,6 +11,14 @@ Upstream firmware lives at
 [wee-noise-makers/WNM-PGB1-firmware](https://github.com/wee-noise-makers/WNM-PGB1-firmware).
 This fork's changes are by Joseph Wozniak ([woz.lol](https://woz.lol)).
 
+## Sound Update 1.0
+
+The main change in this fork is clean sound. Stock firmware clicks and pops in several different ways: a periodic click on every instrument, clicks when a new note takes a mono voice, staircase static on glides and fades, and fizz on bright waveforms up high. Each one was traced to its cause and fixed, details below. It also adds live pitch bend, Chord polyphony and Last Note Retrigger.
+
+To install, download the `.uf2` from the [Firmware](Firmware) folder and follow `Firmware/README.txt`.
+
+A separate looper mode is in development on its own branch and is not part of this update.
+
 **IMPORTANT NOTE on Building:** Some fixes live in pinned dependencies, which Alire keeps in the
 gitignored `device/alire/cache/`. Build once so Alire fetches the pins, run
 `./patches/apply.sh`, then build again. Always build `--release`, debug builds
