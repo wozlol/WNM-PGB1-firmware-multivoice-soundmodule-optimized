@@ -1,5 +1,7 @@
 # WNM-PGB1-firmware (multivoice/soundmodule fork)
 
+> **Incomplete, not for use.** This branch holds an unfinished 4-track looper mode. It is kept for reference only and is replaced by a new looper in development. For working firmware, use the [Sound Update 1.0 release](https://github.com/wozlol/WNM-PGB1-firmware-multivoice-soundmodule-optimized/releases/tag/sound-update-1.0) on the main branch.
+
 The PGB-1 is a pocket-sized open-source groovebox: eight tracks, six of them
 synth engines and two samplers, with a deep sequencer, chord and song modes,
 onboard sampling and effects, all running on an RP2040. It is made by

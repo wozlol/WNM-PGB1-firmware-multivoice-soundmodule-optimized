@@ -1,5 +1,7 @@
 # 4-Track Looper Mode, overnight build log
 
+> **Incomplete, not for use.** This branch holds an unfinished 4-track looper mode. It is kept for reference only and is replaced by a new looper in development. For working firmware, use the [Sound Update 1.0 release](https://github.com/wozlol/WNM-PGB1-firmware-multivoice-soundmodule-optimized/releases/tag/sound-update-1.0) on the main branch.
+
 Working log for the looper mode build, kept honest as I go. Anything marked
 DONE has been compiled against the release build. Nothing has been flashed
 or heard, so bug hunting on hardware is the next step regardless of what is
