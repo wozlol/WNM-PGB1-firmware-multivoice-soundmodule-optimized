@@ -1,6 +1,6 @@
 PGB-1 Sound Update 1.0
 
-TEST BUILD: built from the tested source, this file not yet flashed.
+Tested on hardware. This file is the same program as the tested build, only its build date differs.
 
 What it is: PGB-1 firmware with the click and pop fixes, live pitch bend, Chord polyphony and Last Note Retrigger. See the main README for the full list.
 
